@@ -1,19 +1,44 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GTA6 — REALWORLD</title>
+  <title>GTA6 - REALWORLD</title>
   <link rel="stylesheet" href="./style.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    }
+  }
+  </script>
 </head>
 <body>
   <div id="hud">
     <strong>REALWORLD</strong>
-    <span id="status">Building the Earth…</span>
-    <small>WASD move · Shift run · C camera · T time · R weather</small>
-    <small id="environment">Clear weather · Day</small>
+    <span id="status">Starting game...</span>
+    <small>WASD move | Shift run | C camera</small>
+    <small id="environment">Loading environment...</small>
   </div>
-  <div id="loading">Creating the living world…</div>
-  <script type="module" src="./game.js"></script>
+
+  <div id="loading">Starting REALWORLD...</div>
+
+  <script type="module">
+    const loading = document.getElementById("loading");
+
+    import("./game.js")
+      .then(() => {
+        loading.style.display = "none";
+      })
+      .catch(error => {
+        console.error(error);
+        loading.style.display = "grid";
+        loading.textContent =
+          "GAME ERROR: " + error.message +
+          ". Please send a screenshot of this message.";
+      });
+  </script>
 </body>
 </html>
