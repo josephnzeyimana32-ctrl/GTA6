@@ -9,10 +9,43 @@
 <body>
   <div id="hud">
     <strong>REALWORLD</strong>
-    <span id="status">Loading city…</span>
-    <small>WASD move · Shift run · C camera</small>
+    <span id="status">Starting the world…</span>
+    <small>WASD move · Shift run · C camera · T time · R weather</small>
+    <small id="environment">Preparing environment…</small>
   </div>
-  <div id="loading">Loading REALWORLD…</div>
+  <div id="loading">Starting REALWORLD…</div>
+
+  <!-- GLTFLoader imports the package name "three". This import map tells
+       the browser exactly where the Three.js module lives. -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+
+  <script>
+    window.addEventListener('error', function (event) {
+      const box = document.getElementById('loading');
+      if (box) {
+        box.style.display = 'grid';
+        box.style.padding = '24px';
+        box.style.textAlign = 'center';
+        box.textContent = 'The game could not start: ' + (event.message || 'JavaScript loading error') +
+          '. Check that game.js and style.css are in the repository root, then reload.';
+      }
+    });
+    window.addEventListener('unhandledrejection', function (event) {
+      const box = document.getElementById('loading');
+      if (box) {
+        box.style.display = 'grid';
+        box.style.padding = '24px';
+        box.style.textAlign = 'center';
+        box.textContent = 'The game could not load a required file or library. Check your internet connection and reload.';
+      }
+    });
+  </script>
   <script type="module" src="./game.js"></script>
 </body>
 </html>
