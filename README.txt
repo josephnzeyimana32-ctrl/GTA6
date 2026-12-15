@@ -1,0 +1,1 @@
+Place optional image textures in this folder as the project grows. The current starter uses material colors and does not require texture files.

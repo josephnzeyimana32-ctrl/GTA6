@@ -1,0 +1,7 @@
+Place your rigged human character model in this folder and name it:
+player.glb
+
+The final path must be:
+assets/models/player.glb
+
+The .glb file is a 3D model asset, not JavaScript code. It is not included in this starter pack.

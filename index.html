@@ -1,63 +1,19 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101820">
-  <title>GTA6 – REALWORLD</title>
+  <title>GTA6 — REALWORLD</title>
   <link rel="stylesheet" href="./style.css">
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
-      }
-    }
-  </script>
 </head>
 <body>
-  <div id="game">
-    <div id="loading">
-      <div class="loading-card">
-        <div class="brand-mark">RW</div>
-        <h1>REALWORLD</h1>
-        <p>Building your world...</p>
-        <div class="loading-track"><span id="loading-bar"></span></div>
-        <small id="loading-message">Starting 3D engine</small>
-      </div>
-    </div>
-
-    <div id="hud" aria-live="polite">
-      <div class="top-left">
-        <div class="game-logo">GTA6 <span>REALWORLD</span></div>
-        <div class="location"><span class="status-dot"></span> NEW AURORA · FREE ROAM</div>
-      </div>
-      <div class="top-right">
-        <div class="hud-pill" id="mode-label">ON FOOT</div>
-        <div class="hud-pill" id="clock-label">08:00</div>
-      </div>
-      <div class="bottom-left">
-        <div class="objective-label">CURRENT ACTIVITY</div>
-        <div class="objective-text" id="objective">Explore the city</div>
-        <div class="hint" id="hint">WASD move · Mouse look · C camera · E enter/exit vehicle</div>
-      </div>
-      <div class="bottom-right">
-        <div class="speed-box"><strong id="speed">0</strong><span>KM/H</span></div>
-        <div class="mini-map"><div class="map-player"></div></div>
-      </div>
-      <div id="message" role="status"></div>
-    </div>
-
-    <div id="touch-controls">
-      <div class="touch-pad">
-        <button data-key="w">▲</button>
-        <div><button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button></div>
-      </div>
-      <div class="touch-actions">
-        <button id="touch-enter">ENTER</button>
-        <button id="touch-camera">CAMERA</button>
-      </div>
-    </div>
+  <div id="hud">
+    <strong>REALWORLD</strong>
+    <span id="status">Building the Earth…</span>
+    <small>WASD move · Shift run · C camera · T time · R weather</small>
+    <small id="environment">Clear weather · Day</small>
   </div>
+  <div id="loading">Creating the living world…</div>
   <script type="module" src="./game.js"></script>
 </body>
 </html>

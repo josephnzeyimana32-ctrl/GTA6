@@ -1,0 +1,2 @@
+Place a rigged 3D human model here named exactly player.glb.
+Expected path: assets/models/player.glb

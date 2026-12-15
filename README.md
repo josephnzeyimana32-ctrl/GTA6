@@ -1,54 +1,29 @@
-# GTA6 – REALWORLD
+# GTA6 — REALWORLD Earth World v2
 
-A browser-based, original open-world 3D game prototype built with HTML, CSS, JavaScript and Three.js.
+Upload the contents of this folder to the root of your GitHub `GTA6` repository.
 
-> This is an independent fan-made project and is not an official Grand Theft Auto or Rockstar Games product.
-
-## Files
-
-- `index.html` — page structure and Three.js module import map.
-- `style.css` — HUD, loading screen and touch controls.
-- `game.js` — 3D scene, city, landscape, player, vehicle and controls.
-
-## Run locally
-
-The game uses JavaScript modules, so open it through a local web server rather than double-clicking `index.html`.
-
-If Python is installed, open a terminal in this folder and run:
-
-```bash
-python3 -m http.server 8000
-```
-
-Then open `http://localhost:8000` in your browser.
-
-## Publish with GitHub Pages
-
-1. Open your `GTA6` repository.
-2. Choose **Add file → Upload files**.
-3. Upload `index.html`, `style.css`, `game.js`, and `README.md` together.
-4. Commit the upload to the `main` branch.
-5. Open **Settings → Pages**.
-6. Under **Build and deployment**, choose **Deploy from a branch**.
-7. Select branch `main` and folder `/(root)`, then save.
-8. Wait for the Pages deployment to finish.
-
-Your website address should be:
-
-`https://josephnzeyimana32-ctrl.github.io/GTA6/`
+## Included
+- `index.html`: game page
+- `style.css`: HUD and screen styling
+- `game.js`: Three.js world with procedural hills, mountain ridges, ocean, river, lake, city, trees, grass, rocks, moving clouds, birds, rain, storms, stars, and a day/night cycle
+- `assets/models/`: place a rigged human `.glb` model here
+- `assets/textures/`: reserved for future texture images
 
 ## Controls
+- WASD: move
+- Shift: run
+- C: switch first/third-person camera
+- T: advance time by six hours
+- R: switch Clear → Rain → Storm
 
-- `W A S D` — move on foot / drive
-- Mouse — look around (click the game first)
-- `C` — switch first-person and third-person camera
-- `E` — enter or exit the red vehicle when nearby
-- `W` / `S` — accelerate / reverse while driving
-- `A` / `D` — steer while driving
-- `Space` — brake while driving
+## Add a realistic person
+The game uses a basic placeholder until you add a legally reusable rigged 3D human model named `player.glb` at:
+`assets/models/player.glb`
+A model with a skeleton and idle/walk/run animations is recommended. Check the model's license.
 
-Touch controls are shown on touch-screen devices.
+## Publish
+GitHub repository → Settings → Pages → Deploy from a branch → `main` → `/(root)` → Save.
+Then open `https://josephnzeyimana32-ctrl.github.io/GTA6/`.
 
-## Important
-
-This is the first playable foundation, not a finished AAA game. The player, car, buildings, trees and terrain are generated from simple 3D shapes. Realistic character models, detailed vehicle models, advanced terrain, missions, traffic, pedestrians, sound and save systems can be added in later development stages. The game downloads Three.js from jsDelivr, so an internet connection is required.
+## Honest development note
+This is a procedural environment prototype, not a complete planet simulator or finished AAA game. The Earth features are simplified game representations. Advanced seasons, realistic fluid simulation, detailed wildlife behavior, terrain streaming, and high-detail human animation are future development stages. Keep the pixel ratio limited on lower-powered Chromebooks.
