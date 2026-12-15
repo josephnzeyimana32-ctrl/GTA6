@@ -1,0 +1,10 @@
+REALWORLD STABILITY PATCH
+
+Upload ONLY these three files to the ROOT of the GTA6 repository, replacing the existing files:
+- index.html
+- style.css
+- game.js
+
+Do not upload this folder as a nested folder. Do not rename the files. Commit the replacement files. Keep the assets folder if you have a player.glb model. Duplicate files with names like game (1).js are not used by index.html; you can leave them alone for now.
+
+This patch fixes the confirmed missing Three.js import-map problem, adds visible startup error reporting, handles WebGL startup failure, and keeps the environment lighter for Chromebook. It is a stability pass, not a guarantee that every possible bug is gone. Test after publishing.

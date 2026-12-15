@@ -1,178 +1,46 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>REALWORLD Diagnostic System</title>
-
-  <link rel="stylesheet" href="./style.css">
-
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
-    }
-  }
-  </script>
-
-  <style>
-    #diagnostics {
-      display: none;
-      position: fixed;
-      z-index: 99999;
-      inset: 0;
-      overflow: auto;
-      background: #101820;
-      color: white;
-      padding: 25px;
-      font-family: Arial, sans-serif;
-    }
-
-    #diagnostics h1 { color: #66d9ff; }
-    #diagnostics pre {
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-      background: #25313b;
-      padding: 15px;
-      border-radius: 8px;
-    }
-    #diagnostics button {
-      padding: 12px 18px;
-      margin: 8px 8px 8px 0;
-      border: 0;
-      border-radius: 7px;
-      cursor: pointer;
-    }
-    #diagStatus { color: #ffd36b; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REALWORLD</title>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+</script>
 </head>
-
 <body>
-
-  <div id="hud">
-    <strong>REALWORLD</strong>
-    <span id="status">Starting game...</span>
-    <small>WASD move | Shift run | C camera</small>
-    <small id="environment">Loading environment...</small>
-  </div>
-
-  <div id="loading">Starting REALWORLD...</div>
-
-  <section id="diagnostics">
-    <h1>REALWORLD DIAGNOSTICS</h1>
-    <p id="diagStatus">Checking game files...</p>
-
-    <h3>Diagnostic report</h3>
-    <pre id="diagReport">Starting checks...</pre>
-
-    <button onclick="copyDiagnostics()">COPY REPORT</button>
-    <button onclick="location.reload()">RETRY GAME</button>
-  </section>
-
-  <script>
-    const report = [];
-    let gameStarted = false;
-
-    function logDiagnostic(message) {
-      report.push(message);
-      document.getElementById("diagReport").textContent =
-        report.join("\n\n");
-    }
-
-    function showDiagnostics(message) {
-      document.getElementById("diagnostics").style.display = "block";
-      document.getElementById("loading").style.display = "none";
-      document.getElementById("diagStatus").textContent = message;
-      logDiagnostic(message);
-    }
-
-    window.copyDiagnostics = async function () {
-      const text = report.join("\n\n");
-      try {
-        await navigator.clipboard.writeText(text);
-        document.getElementById("diagStatus").textContent =
-          "Report copied. You can paste it into ChatGPT.";
-      } catch {
-        document.getElementById("diagStatus").textContent =
-          "Copy unavailable. Select and copy the report manually.";
-      }
-    };
-
-    window.addEventListener("error", function (event) {
-      logDiagnostic(
-        "BROWSER ERROR: " +
-        (event.message || "Unknown error") +
-        "\nFile: " + (event.filename || "Unknown") +
-        "\nLine: " + (event.lineno || "Unknown")
-      );
-    });
-
-    window.addEventListener("unhandledrejection", function (event) {
-      logDiagnostic(
-        "PROMISE ERROR: " +
-        (event.reason?.stack || event.reason?.message ||
-        String(event.reason))
-      );
-    });
-
-    window.addEventListener("error", function (event) {
-      if (event.target && event.target !== window) {
-        logDiagnostic(
-          "RESOURCE ERROR: " +
-          (event.target.src || event.target.href || "Unknown file")
-        );
-      }
-    }, true);
-
-    logDiagnostic("Diagnostic screen loaded.");
-    logDiagnostic("Checking game module: ./game.js");
-    logDiagnostic("Checking Three.js module mapping.");
-  </script>
-
-  <script type="module">
-    const loading = document.getElementById("loading");
-
-    try {
-      await import("./game.js");
-
-      window.gameStarted = true;
-      loading.style.display = "none";
-
-      document.getElementById("status").textContent =
-        "Game module loaded successfully";
-
-    } catch (error) {
-      document.getElementById("diagnostics").style.display = "block";
-      loading.style.display = "none";
-
-      document.getElementById("diagStatus").textContent =
-        "GAME FAILED TO START";
-
-      document.getElementById("diagReport").textContent +=
-        "\n\nGAME MODULE ERROR:\n" +
-        (error.stack || error.message || String(error));
-    }
-  </script>
-
-  <script>
-    setTimeout(function () {
-      if (!window.gameStarted &&
-          document.getElementById("diagnostics").style.display === "none") {
-        document.getElementById("diagnostics").style.display = "block";
-        document.getElementById("loading").style.display = "none";
-        document.getElementById("diagStatus").textContent =
-          "GAME STARTUP TIMEOUT";
-
-        logDiagnostic(
-          "The game has not reported successful startup after 20 seconds."
-        );
-        logDiagnostic(
-          "Check the game module, imported libraries and browser compatibility."
-        );
-      }
-    }, 20000);
-  </script>
-
+<div id="hud">
+  <strong>REALWORLD</strong>
+  <span id="status">Starting…</span>
+  <small>WASD move · Shift run · C camera · T time · R weather</small>
+  <small id="environment">Preparing environment…</small>
+</div>
+<div id="loading">Starting REALWORLD…</div>
+<div id="errorPanel" hidden>
+  <h2>REALWORLD could not start</h2>
+  <p id="errorText"></p>
+  <p>Check that index.html, style.css and game.js are in the repository root.</p>
+  <button onclick="location.reload()">Try again</button>
+</div>
+<script type="module">
+const loading=document.querySelector('#loading');
+const fail=(message)=>{
+  loading.hidden=true;
+  document.querySelector('#errorPanel').hidden=false;
+  document.querySelector('#errorText').textContent=String(message);
+};
+window.addEventListener('error',e=>{ if(e.message) fail(e.message); });
+window.addEventListener('unhandledrejection',e=>fail(e.reason?.stack||e.reason||'Unknown loading error'));
+try {
+  await import('./game.js');
+  loading.hidden=true;
+} catch(e) {
+  fail(e.stack||e.message||e);
+}
+setTimeout(()=>{
+  if(!window.REALWORLD_READY) fail('Startup timed out. The 3D engine did not finish initializing.');
+},20000);
+</script>
 </body>
 </html>
