@@ -1,0 +1,3 @@
+Put your legally reusable rigged human model here, named exactly player.glb.
+Required path: assets/models/player.glb
+The model file is a separate 3D asset; it is not included in this code package.
